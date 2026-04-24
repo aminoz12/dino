@@ -8,7 +8,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { useCartStore } from "@/lib/store/use-cart-store";
-import { singleProductOffer, showcaseSlides } from "@/lib/data";
+import { singleProductOffer } from "@/lib/data";
 
 function formatMoney(n: number) {
   return new Intl.NumberFormat("en-US", {
@@ -55,8 +55,8 @@ export default function ProductPage() {
                 className="relative aspect-square rounded-3xl overflow-hidden bg-slate-100 shadow-xl"
               >
                 <Image
-                  src={showcaseSlides[selectedImage].src}
-                  alt={showcaseSlides[selectedImage].alt}
+                  src={singleProductOffer.images[selectedImage]}
+                  alt={singleProductOffer.name}
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -70,7 +70,7 @@ export default function ProductPage() {
 
               {/* Thumbnail Gallery */}
               <div className="flex gap-3">
-                {showcaseSlides.map((slide, index) => (
+                {singleProductOffer.images.map((img, index) => (
                   <button
                     key={index}
                     onClick={() => setSelectedImage(index)}
@@ -81,8 +81,8 @@ export default function ProductPage() {
                     }`}
                   >
                     <Image
-                      src={slide.src}
-                      alt={slide.alt}
+                      src={img}
+                      alt={`${singleProductOffer.name} - Image ${index + 1}`}
                       fill
                       className="object-cover"
                       sizes="80px"

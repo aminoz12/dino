@@ -1,17 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 
-// Debug: Log if key exists (remove in production)
-console.log("Stripe key exists:", !!process.env.STRIPE_SECRET_KEY);
+// Lazy initialization - only create Stripe instance when needed
+let stripeInstance: Stripe | null = null;
 
-const stripeKey = process.env.STRIPE_SECRET_KEY;
-if (!stripeKey) {
-  console.error("STRIPE_SECRET_KEY is not set in environment variables");
+function getStripe(): Stripe {
+  if (!stripeInstance) {
+    const stripeKey = process.env.STRIPE_SECRET_KEY;
+    if (!stripeKey) {
+      throw new Error("STRIPE_SECRET_KEY is not set in environment variables");
+    }
+    stripeInstance = new Stripe(stripeKey, {
+      apiVersion: "2026-03-25.dahlia",
+    });
+  }
+  return stripeInstance;
 }
-
-const stripe = new Stripe(stripeKey || "", {
-  apiVersion: "2026-03-25.dahlia",
-});
 
 export async function POST(request: NextRequest) {
   try {
