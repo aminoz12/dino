@@ -10,7 +10,7 @@ if (!stripeKey) {
 }
 
 const stripe = new Stripe(stripeKey || "", {
-  apiVersion: "2025-02-24.acacia",
+  apiVersion: "2026-03-25.dahlia",
 });
 
 export async function POST(request: NextRequest) {
