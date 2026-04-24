@@ -20,13 +20,15 @@ function formatMoney(n: number) {
 export default function ProductPage() {
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedSize, setSelectedSize] = useState(singleProductOffer.options[0]);
-  const addTier = useCartStore((s) => s.addTier);
+  const [quantity, setQuantity] = useState(1);
+  const putLine = useCartStore((s) => s.putLine);
 
   const handleAddToCart = () => {
-    addTier({
+    putLine({
       id: selectedSize.id,
       name: `${singleProductOffer.name} (${selectedSize.label})`,
       unitPriceUsd: selectedSize.priceUsd,
+      quantity: quantity,
     });
   };
 
@@ -157,6 +159,32 @@ export default function ProductPage() {
                 </div>
               </div>
 
+              {/* Quantity Selector */}
+              <div className="mt-6">
+                <p className="text-sm font-bold text-slate-900 mb-3">
+                  Quantity:
+                </p>
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    className="w-10 h-10 rounded-xl border-2 border-slate-200 bg-white font-bold text-slate-700 hover:border-orange-300 transition-all"
+                    disabled={quantity <= 1}
+                  >
+                    -
+                  </button>
+                  <span className="w-12 text-center font-bold text-lg text-slate-900">
+                    {quantity}
+                  </span>
+                  <button
+                    onClick={() => setQuantity(Math.min(99, quantity + 1))}
+                    className="w-10 h-10 rounded-xl border-2 border-slate-200 bg-white font-bold text-slate-700 hover:border-orange-300 transition-all"
+                    disabled={quantity >= 99}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
               {/* Benefits */}
               <div className="mt-6 space-y-2">
                 {singleProductOffer.details.slice(0, 3).map((detail) => (
@@ -175,7 +203,7 @@ export default function ProductPage() {
                   onClick={handleAddToCart}
                   className="flex-1 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 py-4 text-lg font-black text-white shadow-xl shadow-orange-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-orange-500/40 hover:-translate-y-0.5 hover:scale-[1.02]"
                 >
-                  ADD TO CART — {formatMoney(selectedSize.priceUsd)}
+                  ADD TO CART — {formatMoney(selectedSize.priceUsd * quantity)}
                 </button>
               </div>
 
