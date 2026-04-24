@@ -71,6 +71,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create Stripe Checkout Session - Stripe collects shipping & billing info
+    const stripe = getStripe();
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
       line_items: lineItems,
