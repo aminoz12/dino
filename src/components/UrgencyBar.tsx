@@ -22,7 +22,7 @@ export function UrgencyBar() {
     return () => window.clearInterval(id);
   }, []);
 
-  const diff = Math.max(0, end - now);
+  const diff = now === null ? 0 : Math.max(0, end - now);
   const h = Math.floor(diff / 3_600_000);
   const m = Math.floor((diff % 3_600_000) / 60_000);
   const s = Math.floor((diff % 60_000) / 1000);
